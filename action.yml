@@ -1,0 +1,17 @@
+name: Update WPILib vendor dependencies
+description: Open and refresh pull requests for newer WPILib vendor dependencies.
+
+inputs:
+  vendordep-directory:
+    description: Path to the vendor dependency directory relative to the repository root.
+    default: ./vendordeps
+  labels:
+    description: Comma- or newline-separated labels to add to update pull requests.
+    default: ''
+  token:
+    description: GitHub token with contents and pull requests write permissions.
+    default: ${{ github.token }}
+
+runs:
+  using: node24
+  main: index.mjs
